@@ -1,5 +1,7 @@
 # Sales & KPI dashboard for a small business
 
+**Live demo:** https://sales-kpi-dashboard-for-a-small-business-project.streamlit.app/
+
 A local Streamlit dashboard that turns a billing-app export into answers: what sells, what loses
 money, which days are slow, and whether customers return.
 
