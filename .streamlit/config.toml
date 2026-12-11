@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#2a78d6"
+
+[server]
+# local machine only: the data is business-sensitive
+address = "localhost"
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false

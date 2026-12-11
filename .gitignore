@@ -1,0 +1,10 @@
+# client data never goes into git
+data/raw/
+data/clean/
+*.xlsx
+*.xls
+.venv/
+.claude/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
