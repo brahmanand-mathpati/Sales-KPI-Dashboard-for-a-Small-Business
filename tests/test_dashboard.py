@@ -13,7 +13,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sales_kpi import cleaning, metrics  # noqa: E402
+from sales_kpi import cleaning, insights, metrics  # noqa: E402
 from sales_kpi.export import to_excel  # noqa: E402
 
 SAMPLE = ROOT / "data" / "sample" / "sales_export.csv"
@@ -62,6 +62,20 @@ def test_filters(small):
     assert metrics.kpis(bakery)["revenue"] == 10
     none = metrics.filter_sales(small.data, date(2026, 1, 1), date(2026, 12, 31), branches=["Elsewhere"])
     assert none.empty
+
+
+def test_summary_sentences(small):
+    money = lambda value, decimals=0: f"{value:,.{decimals}f}"  # noqa: E731
+    revenue, best, loss, days = insights.findings(small.data, {"revenue": 20.0}, money)
+    assert "**40**, up 100.0% on the period before" in revenue and "25.0% margin" in revenue
+    assert best.startswith("**Tea**")
+    assert loss == "**Cake** sold below cost and lost 2.00."
+    assert "**Monday** is the busiest day" in days
+
+
+def test_monthly_orders(small):
+    trend = metrics.monthly(small.data, date(2026, 1, 1), date(2026, 3, 31))
+    assert trend["orders"].tolist() == [2, 1, 0]
 
 
 def test_previous_period():

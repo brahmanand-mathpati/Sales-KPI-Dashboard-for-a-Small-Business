@@ -80,10 +80,14 @@ def monthly(df: pd.DataFrame, start: date, end: date) -> pd.DataFrame:
     """One row per calendar month in the range, including months with no sales."""
     months = pd.period_range(start, end, freq="M")
     grouped = df.groupby(df["order_date"].dt.to_period("M"))
+    sold = _sales_lines(df)
+    orders = (sold.assign(_month=sold["order_date"].dt.to_period("M"))
+              [["_month", "branch", "order_id"]].drop_duplicates().groupby("_month").size())
     out = pd.DataFrame(
         {"revenue": grouped["revenue"].sum(), "profit": grouped["profit"].sum(min_count=1)}
     ).reindex(months)
     out["revenue"] = out["revenue"].fillna(0)
+    out["orders"] = orders.reindex(months).fillna(0).astype(int)
     out.index = out.index.to_timestamp()
     return out.round(2).rename_axis("month").reset_index()
 

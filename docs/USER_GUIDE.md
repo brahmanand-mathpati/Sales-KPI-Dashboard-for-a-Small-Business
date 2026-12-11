@@ -21,8 +21,8 @@ always says which data you are looking at.
 ## Read it
 
 - Choose the date range, category and branch on the left. Empty category or branch means "all".
-- The top cards are the headline numbers. Each chart below answers one question.
-- Every table has an **Export to Excel** button. Open the "Table" or "All products" box under a chart to see it.
+- "This period in brief" states the main findings in sentences. The cards under it are the headline numbers, and each chart below answers one question.
+- Every table has an **Export to Excel** button. Open the box under a chart (for example "Monthly figures" or "All products") to see it.
 - After adding data, look at the **Data check** tab: it says how many rows were left out and why.
 
 ## Settings

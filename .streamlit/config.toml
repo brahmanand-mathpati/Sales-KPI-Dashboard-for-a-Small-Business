@@ -1,5 +1,26 @@
+# Ledger look: warm paper, one till-green accent, serif headings.
+# Built-in fonts only, so the app makes no font requests to other sites.
 [theme]
-primaryColor = "#2a78d6"
+font = "sans-serif"
+headingFont = "serif"
+baseRadius = "small"
+metricValueFontSize = "2rem"
+
+[theme.light]
+primaryColor = "#1d6b52"
+linkColor = "#1d6b52"
+backgroundColor = "#fbfaf6"
+secondaryBackgroundColor = "#f0eee6"
+textColor = "#101613"
+borderColor = "#dcd8cb"
+
+[theme.dark]
+primaryColor = "#52b892"
+linkColor = "#7fd0af"
+backgroundColor = "#151916"
+secondaryBackgroundColor = "#1f2521"
+textColor = "#e7ebe7"
+borderColor = "#343d37"
 
 [server]
 # local machine only: the data is business-sensitive
